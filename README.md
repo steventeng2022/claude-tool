@@ -21,6 +21,20 @@ A local [MCP](https://modelcontextprotocol.io) server that lets Claude (Claude C
 
 Downloads go to `~/kaggle-data` (override with the `KAGGLE_MCP_DATA_DIR` env var).
 
+## Layout
+
+```
+server.py                  # creates the MCP server and registers every tool
+kaggle_tools/
+  __init__.py              # TOOLS list
+  _common.py               # shared auth, error handling and formatting
+  kaggle_whoami.py         # one file per tool, named after the tool
+  search_datasets.py
+  ...
+```
+
+To add a tool, create `kaggle_tools/<tool_name>.py` with a function of the same name (its docstring becomes the tool description), then add it to `TOOLS` in `kaggle_tools/__init__.py`.
+
 ## Setup
 
 1. Install dependencies (Python 3.10+):
